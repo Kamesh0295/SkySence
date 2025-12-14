@@ -1,0 +1,179 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme for SkySense
+   * Modern glassmorphism design with blue/purple gradient palette
+  */
+  :root {
+    /* Light mode colors */
+    --background: 210 30% 97%;
+    --foreground: 210 10% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 10% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 10% 12%;
+
+    --primary: 217 92% 59%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 263 80% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 15% 85%;
+    --muted-foreground: 210 10% 45%;
+
+    --accent: 40 95% 56%;
+    --accent-foreground: 210 10% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 94%;
+    --ring: 217 92% 59%;
+
+    --radius: 1rem;
+
+    /* Sidebar colors */
+    --sidebar-background: 210 30% 97%;
+    --sidebar-foreground: 210 10% 12%;
+    --sidebar-primary: 217 92% 59%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 263 80% 60%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 210 20% 90%;
+    --sidebar-ring: 217 92% 59%;
+
+    /* Glass effect colors */
+    --glass: 210 60% 96%;
+    --glass-border: 210 30% 90%;
+  }
+
+  .dark {
+    /* Dark mode colors */
+    --background: 210 15% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 210 20% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 210 20% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 217 92% 59%;
+    --primary-foreground: 210 15% 8%;
+
+    --secondary: 263 80% 60%;
+    --secondary-foreground: 210 15% 8%;
+
+    --muted: 210 15% 25%;
+    --muted-foreground: 210 15% 70%;
+
+    --accent: 40 95% 56%;
+    --accent-foreground: 210 15% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 15% 22%;
+    --input: 210 15% 18%;
+    --ring: 217 92% 59%;
+
+    /* Sidebar colors */
+    --sidebar-background: 210 15% 10%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 217 92% 59%;
+    --sidebar-primary-foreground: 210 15% 8%;
+    --sidebar-accent: 263 80% 60%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 210 15% 22%;
+    --sidebar-ring: 217 92% 59%;
+
+    /* Glass effect colors */
+    --glass: 210 20% 15%;
+    --glass-border: 210 15% 25%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-glass/50 backdrop-blur-md border border-glass-border/50 rounded-2xl transition-all duration-300;
+  }
+
+  .glass-light {
+    @apply bg-white/40 dark:bg-white/10 backdrop-blur-md border border-white/30 rounded-2xl;
+  }
+
+  .gradient-primary {
+    @apply bg-gradient-to-br from-primary via-secondary to-accent;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:shadow-lg hover:shadow-primary/30 transition-all duration-300 hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-secondary text-secondary-foreground rounded-lg font-semibold hover:shadow-lg hover:shadow-secondary/30 transition-all duration-300 hover:scale-105;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary/10 transition-all duration-300;
+  }
+
+  .weather-icon {
+    @apply w-12 h-12 md:w-16 md:h-16 transition-transform duration-300;
+  }
+
+  .floating-animation {
+    @apply animate-float;
+  }
+
+  .animation-delay-1 {
+    animation-delay: 0.1s;
+  }
+
+  .animation-delay-2 {
+    animation-delay: 0.2s;
+  }
+
+  .animation-delay-3 {
+    animation-delay: 0.3s;
+  }
+}
